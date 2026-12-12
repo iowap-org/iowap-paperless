@@ -5,7 +5,7 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _paperless import api, emit, read_stdin  # noqa: E402
+from _paperless import api, api_paginated, emit, read_stdin  # noqa: E402
 
 
 def main() -> None:
@@ -17,7 +17,7 @@ def main() -> None:
     if query:
         params.append(f"query={urllib.parse.quote(query)}")
     out = api("/api/documents/?" + "&".join(params))
-    tag_names = {t["id"]: t["name"] for t in api("/api/tags/").get("results", [])}
+    tag_names = {t["id"]: t["name"] for t in api_paginated("/api/tags/")}
     docs = []
     for d in out.get("results", [])[:limit]:
         docs.append({

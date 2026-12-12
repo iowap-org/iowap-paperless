@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _paperless import api, emit, fail, read_stdin  # noqa: E402
+from _paperless import api, api_paginated, emit, fail, read_stdin  # noqa: E402
 
 
 def main() -> None:
@@ -19,7 +19,7 @@ def main() -> None:
     if not tags:
         fail("tags[] required")
         return
-    names = {t["name"]: t["id"] for t in api("/api/tags/").get("results", [])}
+    names = {t["name"]: t["id"] for t in api_paginated("/api/tags/")}
     resolved = []
     bad = []
     for tag in tags:

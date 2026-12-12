@@ -5,13 +5,13 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _paperless import api, emit, fail, read_stdin  # noqa: E402
+from _paperless import api, api_paginated, emit, fail, read_stdin  # noqa: E402
 
 
 def main() -> None:
     read_stdin()
     inbox_tag = os.environ.get("PAPERLESS_INBOX_TAG", "Posteingang")
-    names = {t["name"]: t["id"] for t in api("/api/tags/").get("results", [])}
+    names = {t["name"]: t["id"] for t in api_paginated("/api/tags/")}
     if inbox_tag not in names:
         fail(f"inbox tag {inbox_tag!r} not found in Paperless (set PAPERLESS_INBOX_TAG)")
         return
